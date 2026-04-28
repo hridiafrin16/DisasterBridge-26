@@ -1,0 +1,72 @@
+{% extends 'app1/base.html' %}
+{% block title %}Home - DisasterBridge{% endblock %}
+
+{% block content %}
+<div class="container-lg">
+  <section class="hero">
+    <h1>Welcome to DisasterBridge</h1>
+    <p>Connecting victims, volunteers, and donors in times of crisis.</p>
+  </section>
+</div>
+
+<section class="features">
+  <div class="feature">
+    <h3>Victims</h3>
+    <p>Submit your needs quickly and get connected with volunteers and donors in your area.</p>
+  </div>
+  <div class="feature">
+    <h3>Volunteers</h3>
+    <p>Join as a volunteer to deliver help, manage requests, and support affected communities.</p>
+  </div>
+  <div class="feature">
+    <h3>Donors</h3>
+    <p>Contribute funds or items with transparency and track your donations in real-time.</p>
+  </div>
+</section>
+
+<section class="how-it-works">
+  <h2>How DisasterBridge Works</h2>
+  <div class="steps">
+    <div class="step" data-step="1">
+      <h4>1. Request</h4>
+      <p>Victims request help and provide details of what they need.</p>
+    </div>
+    <div class="step" data-step="2">
+      <h4>2. Match</h4>
+      <p>Our system matches victims with available donors and volunteers.</p>
+    </div>
+    <div class="step" data-step="3">
+      <h4>3. Deliver</h4>
+      <p>Volunteers deliver items or assistance to those in need efficiently.</p>
+    </div>
+  </div>
+</section>
+
+<section class="updates container-lg">
+  <h2>Recent Updates</h2>
+  <div class="update-card">
+    <h4>Flood Relief Ongoing</h4>
+    <p>Volunteers are distributing food and medical kits in affected areas.</p>
+  </div>
+  <div class="update-card">
+    <h4>Donation Drive</h4>
+    <p>Over 500 families supported with essential supplies this week.</p>
+  </div>
+</section>
+
+<section class="cta">
+ {% if user.is_authenticated %}
+  {# logged-in content #}
+{% else %}
+  <div class="mission-message">
+    <h2>Be part of the change ❤️</h2>
+    <p>Your small step can make a big difference. Join our community of volunteers and donors today!</p>
+    <div class="hero-buttons">
+      <a href="{% url 'login' %}">Join Now</a>
+<a href="/donationinfo/" class="donate-btn">Make a Donation</a>
+    </div>
+  </div>
+{% endif %}
+
+</section>
+{% endblock %}
