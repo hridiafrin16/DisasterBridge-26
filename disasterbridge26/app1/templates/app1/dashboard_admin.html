@@ -1,0 +1,230 @@
+{% extends 'app1/base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - DisasterBridge{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #e63946;
+        --primary-dark: #cc333d;
+        --light-background: #FDF4F5;
+        --sidebar-bg: #ffffff;
+        --text-dark: #333333;
+        --light-nav-tint: #F9F9F9;
+        --light-sidebar-hover: #F0F0F0;
+         --dark-text: #333333;
+    }
+
+    body {
+        background: var(--light-background);
+        font-family: 'Inter', Arial, sans-serif;
+         margin: 0;
+         color: var(--dark-text);
+
+    }
+
+    /* Wrapper: Sidebar + Main Content */
+    .dashboard-wrapper {
+        display: flex;
+        min-height: 100vh;
+        margin-top: 5px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 250px;
+        background: var(--light-background);
+         color: var(--dark-text);
+        box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        padding-top: 20px;
+    }
+
+    .sidebar a {
+        text-decoration: none;
+        color: var(--text-dark);
+        padding: 18px 25px;
+        display: flex;
+        align-items: center;
+        transition: background 0.2s, padding 0.2s;
+        font-weight: 500;
+        border-left: 5px solid transparent;
+    }
+
+    .sidebar a i {
+        margin-right: 15px;
+        color: var(--primary);
+        font-size: 1.2rem;
+    }
+
+    .sidebar a:hover {
+        background: var(--light-sidebar-hover);
+        border-left: 5px solid var(--primary);
+        font-weight: 500;
+
+    }
+
+    .sidebar a.active {
+        background: var(--light-sidebar-hover);
+         padding-left: 20px;
+        border-left: 5px solid var(--primary);
+        font-weight: bold;
+    }
+
+    /* Main Content */
+    .main-content {
+        flex: 1;
+        padding: 40px;
+    }
+
+    .dashboard-header {
+    text-align: left;
+     border-bottom: 2px solid #F0F0F0;
+      margin-bottom: 30px;
+       padding-bottom: 10px;
+
+    }
+
+    .dashboard-header h2 {
+        color: var(--primary);
+        font-size: 2.2rem;
+            margin: 0;
+        font-weight: 600;
+    }
+
+    /* Card Grid */
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-top: 30px
+    }
+
+
+    /* Medium screens (desktop) and up: 3 columns with larger gap */
+        @media (min-width: 769px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px; /* Explicitly larger gap (30px) for desktop */
+            }
+        }
+        /* ----------------------------------------------------- */
+
+    .dashboard-card {
+        background: #fff;
+        border-radius: 1rem ;
+        box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+        padding: 1.5rem;
+        text-align: center;
+         height: 100%;
+           border: 1px solid #eee;
+
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .dashboard-card i {
+        font-size: 3rem;
+        color: var(--primary);
+        font-weight: bold;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .dashboard-card .taka-icon {
+        font-size: 3rem;
+        color: var(--primary);
+        font-weight: bold;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .dashboard-card a {
+        text-decoration: none;
+        color: var(--text-dark);
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+    .dashboard-card a:hover {
+        color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-wrapper {
+            flex-direction: column;
+        }
+        .sidebar {
+            width: 100%;
+            flex-direction: row;
+            justify-content: space-around;
+            border-bottom: 2px solid var(--primary);
+        }
+        .sidebar a {
+            padding: 10px;
+            border-left: none;
+            border-bottom: 3px solid transparent;
+        }
+        .sidebar a.active {
+            border-bottom: 3px solid var(--primary);
+        }
+        .main-content {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="{% url 'user_profile' %}">
+            <i class="bi bi-person-circle"></i><span>Profile</span>
+        </a>
+        <a href="{% url 'dashboard' %}" class="active">
+            <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+        </a>
+        <a href="{% url 'notification_list' %}">
+            <i class="bi bi-bell"></i><span>Notifications</span>
+        </a>
+        <a href="{% url 'help_page' %}">
+            <i class="bi bi-question-circle"></i><span>Help</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="dashboard-header">
+            <h2>Admin Dashboard</h2>
+            <p class="text-muted">Manage users, aid requests, and donations.</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="dashboard-card">
+                <i class="bi bi-people"></i>
+                <a href="{% url 'user_list' %}">Manage Users</a>
+                <p class="text-muted small mt-2">View, edit, and manage all registered accounts.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <i class="bi bi-chat-square-text"></i>
+                <a href="{% url 'aidrequest_list' %}">View Aid Requests</a>
+                <p class="text-muted small mt-2">Process and monitor pending aid submissions.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <span class="taka-icon">&#x09F3;</span>
+                <a href="{% url 'donation_list' %}">Donation Info (BDT)</a>
+                <p class="text-muted small mt-2">Review financial summaries and donation statistics.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

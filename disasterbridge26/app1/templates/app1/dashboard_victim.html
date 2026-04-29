@@ -1,0 +1,22 @@
+{% extends 'app1/base.html' %}
+{% load static %}
+
+{% block title %}Victim Dashboard - DisasterBridge{% endblock %}
+
+{% block content %}
+
+<style>
+
+
+
+
+</style>
+
+<h2>Victim Dashboard</h2>
+<p>Welcome {{ user.name }}! You can request help here.</p>
+<ul>
+    <li><a href="{% url 'request_aid' %}">Request Aid</a></li>
+    <li><a href="{% url 'my_requests' %}">My Requests</a></li>
+</ul>
+
+{% endblock %}
