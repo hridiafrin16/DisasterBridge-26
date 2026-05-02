@@ -7,7 +7,6 @@ from django.contrib import messages
 from django.db.models import Q
 from .forms import SignUpForm, LoginForm
 from django.contrib.auth.decorators import login_required, user_passes_test
-# 30sept
 from .forms import LanguageForm
 from .models import Notification
 from .forms import DonationForm
@@ -64,7 +63,7 @@ def notification_list(request):
     else:
         notifications = Notification.objects.filter(user=user).order_by('-timestamp')
 
-    return render(request, 'app1e/notification_list.html', {'notifications': notifications})
+    return render(request, 'app1/notification_list.html', {'notifications': notifications})
 
 
 

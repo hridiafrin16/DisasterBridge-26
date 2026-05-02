@@ -1,0 +1,464 @@
+{% extends 'app1/base.html' %}
+{% load static %}
+
+{% block title %}User Profile - DisasterBridge{% endblock %}
+
+{% block content %}
+
+
+
+<style>
+        /* --- Theme Colors (DisasterBridge Red) --- */
+        :root {
+            --primary: #e63946; /* DisasterBridge Red */
+            --primary-dark: #cc333d; /* Darker red for button hover */
+            --light-background: #FDF4F5; /* Page Background (Light Pink) */
+            --secondary-light: #FFFFFF; /* Sidebar/Card Background (Pure White) */
+            --light-sidebar-hover: #F0F0F0; /* Subtle hover color */
+            --dark-text: #333333; /* Dark text color */
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            background: var(--light-background);
+            color: var(--dark-text);
+        }
+
+        /* ----------------------------------------------------- */
+        /* --- TOP NAVBAR STYLING (Fixed Positioning) --- */
+        nav.navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            /* Using the same light background for the fixed nav bar for stability */
+            background: var(--light-background);
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+            padding: 10px 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar-content-wrapper {
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            /* Important: Measure height here. Given padding: 10px 0, and a 60px logo, total height is approx 80px */
+            min-height: 60px;
+        }
+
+        /* Logo/Brand Styling */
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .navbar-brand span.bridge-text {
+             color: var(--primary);
+             font-weight: 600;
+        }
+        .logo-img {
+            max-height: 40px; /* Reduced logo size slightly to fit 80px total height better */
+            width: auto;
+            margin-right: 8px;
+        }
+
+        /* Nav Links, Active, Hover, Button styles remain unchanged */
+        .nav-link {
+            font-weight: bold;
+            margin: 0 0.75rem;
+            padding: 8px 0;
+            color: black !important;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-bottom 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-link.active {
+            color: var(--primary) !important;
+            border-bottom: 2px solid var(--primary);
+            font-weight: bold;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-dark) !important;
+        }
+
+        .btn-auth {
+            background-color: var(--primary);
+            color: white !important;
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-weight: bold;
+            border: none;
+            transition: background-color 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.875rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-left: 15px;
+        }
+        .btn-auth:hover {
+            background-color: var(--primary-dark);
+            box-shadow: 0 4px 8px rgba(230, 57, 70, 0.3);
+        }
+        /* ----------------------------------------------------- */
+
+        /* --- New Content Area Wrapper (Handles Fixed Nav Space) --- */
+        .content-area {
+            /* This margin pushes the content area down past the fixed navbar (approx 80px) */
+            margin-top: 80px;
+            display: flex;
+            min-height: calc(100vh - 80px); /* Fill the rest of the viewport height */
+            width: 100%; /* Important for mobile layout */
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 250px;
+            background: var(--light-background);
+            color: var(--dark-text);
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+            flex-shrink: 0; /* Prevents sidebar from shrinking on wider screens */
+        }
+        .sidebar a {
+            color: var(--dark-text);
+            text-decoration: none;
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            transition: background 0.2s, padding 0.2s;
+            font-weight: 500;
+            border-left: 5px solid transparent;
+        }
+        .sidebar a i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        .sidebar a:hover {
+            background: var(--light-sidebar-hover);
+            border-left: 5px solid transparent;
+            font-weight: 500;
+        }
+        .sidebar a.active {
+            background: var(--light-sidebar-hover);
+            border-left: 5px solid var(--primary);
+            padding-left: 20px;
+            font-weight: bold;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            background-color: var(--light-background); /* Ensure background fills area */
+        }
+
+        /* --- Profile section --- */
+        .profile-header {
+            text-align: left;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #F0F0F0;
+            padding-bottom: 10px;
+        }
+        .profile-header h2 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .profile-info {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            max-width: 900px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        .profile-info table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .profile-info th, .profile-info td {
+            text-align: left;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            font-size: 1.05rem;
+        }
+
+        .profile-info th {
+            width: 250px;
+            background: var(--secondary-light);
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .profile-info tr:last-child th, .profile-info tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* --- Form Elements within the Table --- */
+        .profile-info input[type="text"],
+        .profile-info input[type="email"],
+        .profile-info input[type="tel"],
+        .profile-info select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-size: 1rem;
+            color: var(--dark-text);
+            background-color: white;
+        }
+
+        .profile-info input:focus,
+        .profile-info select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+        }
+
+        /* Read-only styles */
+        .read-only {
+            color: #6c757d;
+            font-style: italic;
+            background-color: #f1f1f1;
+            padding: 10px 12px;
+            border-radius: 8px;
+            display: block;
+            border: 1px solid #e9ecef;
+        }
+
+
+        /* --- Save Button Styling --- */
+        .action-bar {
+            text-align: right;
+            padding: 30px 20px 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .save-button {
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.3);
+        }
+
+        .save-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(230, 57, 70, 0.4);
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .content-area {
+                flex-direction: column;
+                margin-top: 70px; /* Adjust margin for mobile navbar height */
+            }
+            .navbar-content-wrapper {
+                width: 95%;
+            }
+            .nav-links {
+                display: flex;
+                align-items: center;
+            }
+            .nav-links .nav-link {
+                margin: 0 0.5rem;
+            }
+
+            /* Sidebar becomes a horizontal bar on mobile */
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 0;
+                border-bottom: 2px solid var(--primary);
+                min-height: auto;
+                box-shadow: none;
+            }
+            .sidebar a {
+                padding: 15px 10px;
+                text-align: center;
+                flex-grow: 1;
+                justify-content: center;
+                border-left: none !important;
+            }
+            .sidebar a i {
+                margin-right: 0;
+                font-size: 1.5rem;
+            }
+            .sidebar a span {
+                display: none; /* Hide text on mobile sidebar */
+            }
+            .sidebar a:hover, .sidebar a.active {
+                border-left: none;
+                border-bottom: 3px solid var(--primary); /* Use bottom border on mobile */
+                padding-left: 10px;
+                background: var(--light-sidebar-hover);
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            /* Stack table rows on small screens */
+            .profile-info table, .profile-info tr, .profile-info td, .profile-info th {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .profile-info th {
+                background: none;
+                font-weight: 700;
+                color: var(--primary);
+                padding-bottom: 0;
+            }
+            .profile-info td {
+                padding-top: 5px;
+                padding-bottom: 15px;
+                border-bottom: 1px dashed #eee;
+            }
+
+            /* Ensure input/select width is 100% in mobile table cells */
+            .profile-info input, .profile-info select, .read-only {
+                width: 100%;
+            }
+        }
+    </style>
+
+<div class="content-area d-flex" style="margin-top: 0.5px;">
+
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <a href="{% url 'user_profile' %}" class="active">
+            <i class="bi bi-person-circle"></i><span>Profile</span>
+        </a>
+        <a href="{% url 'dashboard' %}">
+            <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+        </a>
+        <a href="{% url 'notification_list' %}">
+            <i class="bi bi-bell"></i><span>Notifications</span>
+        </a>
+        <a href="/help/"><i class="bi bi-question-circle"></i><span>Help</span></a>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="main-content flex-fill px-4 py-4" style="background: var(--light-background);">
+        <div class="profile-header mb-4">
+            <h2 class="fw-semibold text-danger">Edit Profile for {{ user.name }}</h2>
+        </div>
+
+        <!-- Profile Edit Form -->
+        <form id="profile-edit-form" method="post">
+            {% csrf_token %}
+
+            <div class="profile-info bg-white border rounded-4 shadow-sm overflow-hidden">
+                <table class="w-100">
+                    <tr>
+                        <th>User ID</th>
+                        <td><span class="read-only">{{ user.user_id }}</span></td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td><span class="read-only">{{ user.email }}</span></td>
+                    </tr>
+                    <tr><th>Name</th><td><input type="text" name="name" value="{{ user.name }}" required></td></tr>
+                    <tr>
+                        <th>Phone</th>
+                        <td>
+                            <input type="tel" id="user-phone" name="phone_number" value="{{ user.phone_number }}" placeholder="e.g., +8801XXXXXXXXX">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Role</th>
+                        <td><span class="read-only">{{ user.get_role_display }}</span></td>
+                    </tr>
+                    <tr>
+                        <th>Language</th>
+                        <td>
+                            <select id="user-language" name="language_preference" required>
+                                <option value="en" {% if user.language_preference == 'en' %}selected{% endif %}>English (en)</option>
+                                <option value="bn" {% if user.language_preference == 'bn' %}selected{% endif %}>Bengali (bn)</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Verified Status</th>
+                        <td><span class="read-only">{{ user.verification_status }}</span></td>
+                    </tr>
+                    <tr>
+                        <th>Date Registered</th>
+                        <td><span class="read-only">{{ user.date_registered|date:"M j, Y, h:i a" }}</span></td>
+                    </tr>
+                </table>
+
+                <div class="action-bar text-end border-top mt-3 pt-3 pe-3">
+                    <button type="submit" class="save-button btn btn-danger px-4 py-2 fw-semibold">
+                        <i class="bi bi-save"></i> Save Changes
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Optional JS for form alert -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('profile-edit-form');
+    form?.addEventListener('submit', (e) => {
+        // Uncomment below if you don’t want to reload
+        // e.preventDefault();
+        const email = form.email.value;
+        showAlert(`Attempting to save changes for ${email}...`);
+    });
+});
+
+function showAlert(message) {
+    let alertBox = document.getElementById('custom-alert');
+    if (!alertBox) {
+        alertBox = document.createElement('div');
+        alertBox.id = 'custom-alert';
+        alertBox.style.cssText = `
+            position: fixed; top: 20px; right: 20px;
+            background: #f8d7da; color: #721c24;
+            border: 1px solid #f5c6cb; padding: 12px 20px;
+            border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999; opacity: 0; transition: opacity 0.4s;
+        `;
+        document.body.appendChild(alertBox);
+    }
+    alertBox.textContent = message;
+    alertBox.style.opacity = 1;
+    setTimeout(() => (alertBox.style.opacity = 0), 3000);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'app1/base.html' %}
+{% load static %}
+
+{% block title %}Notification - DisasterBridge{% endblock %}
+
+{% block content %}
+
+<style>
+
+
+
+
+</style>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Notification Center</title>
+</head>
+<body>
+<div class="container my-5">
+    <h2 class="mb-4">🔔 Notification Center</h2>
+
+    {% if notifications %}
+        {% for n in notifications %}
+        <div class="p-3 mb-3 rounded shadow-sm"
+             style="border-left:5px solid {% if n.action_status == 'approved' %}#198754{% elif n.action_status == 'denied' %}#dc3545{% else %}#ffc107{% endif %};
+                    background-color:{% if n.status == 'unread' %}#fff3f3{% else %}#f9f9f9{% endif %};">
+
+            <strong>{{ n.type }}</strong>
+            <p>{{ n.message }}</p>
+            <small class="text-muted">{{ n.timestamp|date:"Y-m-d H:i" }}</small><br>
+
+            {% if user.role == "admin" and n.action_status == "pending" %}
+                <a href="{% url 'approve_notification' n.notification_id %}" class="btn btn-success btn-sm">Approve</a>
+                <a href="{% url 'deny_notification' n.notification_id %}" class="btn btn-danger btn-sm">Deny</a>
+            {% endif %}
+
+            {% if user.role != "admin" and n.status == "unread" %}
+                <a href="{% url 'mark_as_read' n.notification_id %}" class="btn btn-outline-secondary btn-sm">Mark as read</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info">No notifications available.</div>
+    {% endif %}
+</div>
+
+</body>
+</html>
+{% endblock %}

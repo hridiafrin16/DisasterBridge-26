@@ -1,0 +1,32 @@
+{% extends 'app1/base.html' %}
+{% load static %}
+
+{% block title %}Live Updates - DisasterBridge{% endblock %}
+
+{% block content %}
+<div class="container-lg my-5">
+    <h1 class="text-center mb-4">🔔 Live Updates</h1>
+
+    {% if updates %}
+        {% for update in updates %}
+            <div class="update-card">
+                <h3>{{ update.title }}</h3>
+                <p>{{ update.description }}</p>
+                <p><strong>Category:</strong> {{ update.category }}</p>
+                <p><strong>Volunteer:</strong> {{ update.volunteer_name }}</p>
+                <p><strong>Location:</strong> {{ update.location }}</p>
+
+                {% if update.image %}
+                    <img src="{{ update.image.url }}" alt="{{ update.title }}" style="max-width:100%; border-radius:8px; margin-top:10px;">
+                {% endif %}
+
+                <p class="update-meta">Posted on: {{ update.created_at|date:"d M Y, H:i" }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="text-center mt-4">
+            <p>No live updates available right now. Please check back later.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'app1/base.html' %}
+{% load static %}
+
+{% block title %}My donation History - DisasterBridge{% endblock %}
+
+{% block content %}
+
+<style>
+
+
+
+
+</style>
+
+  <div class="container">
+    <h2>My Donations</h2>
+    <table>
+      <tr>
+        <th>Donation ID</th>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Amount / Items</th>
+        <th>Pickup Address</th>
+        <th>Status</th>
+      </tr>
+      {% for d in donations %}
+      <tr>
+        <td>{{ d.receipt_number }}</td>
+        <td>{{ d.created_at|date:"M d, Y" }}</td>
+        <td>{{ d.get_donation_type_display }}</td>
+        <td>
+          {% if d.donation_type == "money" %}
+            BDT {{ d.amount }}
+          {% else %}
+            {{ d.items_title }}
+          {% endif %}
+        </td>
+        <td>{{ d.pickup_address }}</td>
+        <td>{{ d.status }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6">No donations yet.</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>
+
+{% endblock %}
