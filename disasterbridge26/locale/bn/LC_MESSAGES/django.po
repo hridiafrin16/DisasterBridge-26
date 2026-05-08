@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DisasterBridge\n"
+"Language: bn\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Email"
+msgstr "ইমেইল"
+
+msgid "Name"
+msgstr "নাম"
+
+msgid "Phone"
+msgstr "ফোন"
+
+msgid "Save Changes"
+msgstr "সংরক্ষণ করুন"
+
+msgid "Profile"
+msgstr "প্রোফাইল"
+
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+msgid "Notifications"
+msgstr "নোটিফিকেশন"
+
+msgid "Help"
+msgstr "সহায়তা"
+
+msgid "Language"
+msgstr "ভাষা"
+
+msgid "User ID"
+msgstr "ব্যবহারকারী আইডি"
+
+msgid "Verified Status"
+msgstr "যাচাইকৃত অবস্থা"
+
+msgid "Date Registered"
+msgstr "নিবন্ধনের তারিখ"
+
+msgid "Edit Profile for"
+msgstr "প্রোফাইল সম্পাদনা করুন"
+
+msgid "Role"
+msgstr "ভূমিকা"
