@@ -1,5 +1,6 @@
 {% extends 'app1/base.html' %}
 {% load static %}
+{% load i18n %}
 
 {% block title %}User Profile - DisasterBridge{% endblock %}
 
@@ -373,7 +374,9 @@
     <!-- Profile Content -->
     <div class="main-content flex-fill px-4 py-4" style="background: var(--light-background);">
         <div class="profile-header mb-4">
-            <h2 class="fw-semibold text-danger">Edit Profile for {{ user.name }}</h2>
+            <h2 class="fw-semibold text-danger">
+    {% trans "Edit Profile for" %} {{ user.name }}
+</h2>
         </div>
 
         <!-- Profile Edit Form -->
@@ -387,22 +390,22 @@
                         <td><span class="read-only">{{ user.user_id }}</span></td>
                     </tr>
                     <tr>
-                        <th>Email</th>
+                        <th>{% trans "Email" %}</th>
                         <td><span class="read-only">{{ user.email }}</span></td>
                     </tr>
-                    <tr><th>Name</th><td><input type="text" name="name" value="{{ user.name }}" required></td></tr>
+                    <tr><th>{% trans "Name" %}</th><td><input type="text" name="name" value="{{ user.name }}" required></td></tr>
                     <tr>
-                        <th>Phone</th>
+                        <th>{% trans "Phone" %}</th>
                         <td>
                             <input type="tel" id="user-phone" name="phone_number" value="{{ user.phone_number }}" placeholder="e.g., +8801XXXXXXXXX">
                         </td>
                     </tr>
                     <tr>
-                        <th>Role</th>
+                       <th>{% trans "Rol" %}</th>
                         <td><span class="read-only">{{ user.get_role_display }}</span></td>
                     </tr>
                     <tr>
-                        <th>Language</th>
+                       <th>{% trans "Language" %}</th>
                         <td>
                             <select id="user-language" name="language_preference" required>
                                 <option value="en" {% if user.language_preference == 'en' %}selected{% endif %}>English (en)</option>
@@ -422,7 +425,7 @@
 
                 <div class="action-bar text-end border-top mt-3 pt-3 pe-3">
                     <button type="submit" class="save-button btn btn-danger px-4 py-2 fw-semibold">
-                        <i class="bi bi-save"></i> Save Changes
+                        <i class="bi bi-save"></i>{% trans "Save Changes" %}
                     </button>
                 </div>
             </div>

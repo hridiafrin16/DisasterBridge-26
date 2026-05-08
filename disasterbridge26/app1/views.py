@@ -14,7 +14,8 @@ from .models import Donation
 import datetime
 from .forms import AidRequestForm
 from .models import LiveUpdate
-
+from django.utils import translation
+from django.conf import settings
 
 
 def home(request):
@@ -166,7 +167,6 @@ def login_view(request):
             password = form.cleaned_data.get("password")
 
             try:
-                # Find user by email or phone
                 user_obj = User.objects.get(Q(email=username) | Q(phone_number=username))
                 user = authenticate(request, username=user_obj.email, password=password)
             except User.DoesNotExist:
@@ -174,14 +174,19 @@ def login_view(request):
 
             if user is not None:
                 login(request, user)
+
+                lang = user.language_preference
+                translation.activate(lang)
+                request.session[settings.LANGUAGE_COOKIE_NAME] = lang
+
                 messages.success(request, f"Welcome {user.name}!")
                 return redirect("user_profile")
             else:
                 messages.error(request, "Invalid login credentials")
     else:
         form = LoginForm()
-    return render(request, "app1/login.html", {"form": form})
 
+    return render(request, "app1/login.html", {"form": form})
 
 def logout_view(request):
     logout(request)
@@ -209,17 +214,21 @@ def user_profile(request):
     user = request.user
 
     if request.method == "POST":
-        # Update editable fields only
         user.name = request.POST.get("name", user.name)
         user.phone_number = request.POST.get("phone_number", user.phone_number)
-        user.language_preference = request.POST.get("language_preference", user.language_preference)
 
-        user.save()  # Save changes to DB
+        lang = request.POST.get("language_preference", user.language_preference)
+        user.language_preference = lang
+        user.save()
+
+        # 🔥 Language apply
+        translation.activate(lang)
+        request.session[settings.LANGUAGE_COOKIE_NAME] = lang
+
         messages.success(request, "Profile updated successfully!")
-        return redirect("user_profile")  # Refresh the page
+        return redirect("user_profile")
 
     return render(request, "app1/user_profile.html", {"user": user})
-
 
 def change_language(request):
     if request.method == "POST":

@@ -48,6 +48,10 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+
+     'django.middleware.locale.LocaleMiddleware',
+'django.contrib.sessions.middleware.SessionMiddleware',
+'django.middleware.locale.LocaleMiddleware',
 ]
 
 ROOT_URLCONF = 'disasterbridge26.urls'
@@ -111,6 +115,18 @@ USE_I18N = True
 
 USE_TZ = True
 
+# Internationalization
+
+
+
+LANGUAGES = [
+    ('en', 'English'),
+    ('bn', 'Bengali'),
+]
+
+LOCALE_PATHS = [
+    BASE_DIR / 'locale',
+]
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
@@ -128,3 +144,4 @@ AUTH_USER_MODEL = 'app1.User'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / "media"
+
