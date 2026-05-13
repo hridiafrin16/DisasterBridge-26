@@ -1,84 +1,166 @@
 {% extends 'app1/base.html' %}
-{% load static %}
+{% load i18n %}
 
-{% block title %}user Help & Support - DisasterBridge{% endblock %}
+{% block title %}Help & Support - DisasterBridge{% endblock %}
 
 {% block content %}
 
 <style>
+.help-container {
+    max-width: 1000px;
+    margin: auto;
+}
 
+/* HEADER */
+.help-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #e63946;
+}
 
+.help-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 40px;
+}
 
+/* CARD */
+.help-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+    border-left: 5px solid #e63946;
+}
 
+/* SECTION TITLE */
+.section-title {
+    color: #e63946;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
 
+/* LIST */
+.help-list {
+    list-style: none;
+    padding: 0;
+}
 
+.help-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 1rem;
+}
 
+.help-list li:last-child {
+    border-bottom: none;
+}
+
+/* FORM */
+.form-box {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    resize: none;
+    font-size: 1rem;
+}
+
+textarea:focus {
+    border-color: #e63946;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(230,57,70,0.2);
+}
+
+/* BUTTON */
+.send-btn {
+    background: #e63946;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.send-btn:hover {
+    background: #c0313d;
+}
 </style>
 
+<div class="help-container">
 
-<div class="container py-5">
-  <h2 class="text-danger mb-4 text-center fw-bold">Help & Support</h2>
-  <p class="text-center text-muted mb-5">Find answers, get guidance, or contact our support team.</p>
+    <div class="help-title">🆘 {% trans "Help & Support" %}</div>
+    <div class="help-subtitle">{% trans "Find answers, guidance, or contact support" %}</div>
 
-  {% if role == 'victim' %}
-  <section>
-    <h4 class="text-danger">For Victims</h4>
-    <ul>
-      <li>📝 <b>Submit Aid Request:</b> Go to “Request Aid” in your dashboard.</li>
-      <li>📍 <b>Location Tips:</b> Always allow location access for accurate help.</li>
-      <li>📦 <b>Track Status:</b> Check the status under “My Requests”.</li>
-      <li>☎️ <b>Emergency:</b> Call <b>999</b> or your local Disaster Helpline.</li>
-    </ul>
-  </section>
-  {% elif role == 'volunteer' %}
-  <section>
-    <h4 class="text-danger">For Volunteers</h4>
-    <ul>
-      <li>✅ <b>Assigned Requests:</b> View them in your dashboard.</li>
-      <li>🚚 <b>Mark Complete:</b> After successful delivery, mark the request as “Delivered”.</li>
-      <li>⚠️ <b>Problem?</b> Use the contact form below to report issues.</li>
-    </ul>
-  </section>
-  {% elif role == 'donor' %}
-  <section>
-    <h4 class="text-danger">For Donors</h4>
-    <ul>
-      <li>💰 <b>Make a Donation:</b> Visit the “Donate Now” page.</li>
-      <li>📄 <b>View Donation History:</b> From your dashboard, check your donations.</li>
-      <li>🎁 <b>Support Specific Causes:</b> Select requests you want to support.</li>
-    </ul>
-  </section>
-  {% elif role == 'admin' %}
-  <section>
-    <h4 class="text-danger">For Admins</h4>
-    <ul>
-      <li>📊 <b>Dashboard:</b> Manage all aid requests and user roles.</li>
-      <li>🔔 <b>Notifications:</b> View user requests and volunteer updates.</li>
-      <li>🧾 <b>Reports:</b> Generate system-wide donation and request summaries.</li>
-    </ul>
-  </section>
-  {% else %}
-  <section>
-    <h4 class="text-danger">General Help</h4>
-    <p>Please log in to see personalized help information.</p>
-  </section>
-  {% endif %}
+    <!-- ROLE BASED HELP -->
+    <div class="help-card">
 
-  <hr class="my-5">
+        {% if role == 'victim' %}
+        <div class="section-title">{% trans "For Victims" %}</div>
+        <ul class="help-list">
+            <li>📝 <b>{% trans "Submit Aid Request" %}:</b> {% trans "Go to Request Aid in dashboard" %}</li>
+            <li>📍 <b>{% trans "Location Tips" %}:</b> {% trans "Allow location access for better help" %}</li>
+            <li>📦 <b>{% trans "Track Status" %}:</b> {% trans "Check under My Requests" %}</li>
+            <li>☎️ <b>{% trans "Emergency" %}:</b> 999</li>
+        </ul>
 
-  <section>
-    <h4 class="text-danger mb-3">Contact Support</h4>
-    <p class="text-muted">If you’re facing an issue, send us a message below:</p>
-    <form method="post" action="#">
-      {% csrf_token %}
-      <div class="mb-3">
-        <textarea name="message" class="form-control" rows="4" placeholder="Describe your issue..."></textarea>
-      </div>
-      <button class="btn btn-danger px-4" type="submit">Send Message</button>
-    </form>
-  </section>
+        {% elif role == 'volunteer' %}
+        <div class="section-title">{% trans "For Volunteers" %}</div>
+        <ul class="help-list">
+            <li>✅ <b>{% trans "Assigned Requests" %}:</b> {% trans "Check dashboard" %}</li>
+            <li>🚚 <b>{% trans "Mark Complete" %}:</b> {% trans "Mark Delivered after completion" %}</li>
+            <li>⚠️ <b>{% trans "Problem" %}:</b> {% trans "Contact support below" %}</li>
+        </ul>
+
+        {% elif role == 'donor' %}
+        <div class="section-title">{% trans "For Donors" %}</div>
+        <ul class="help-list">
+            <li>💰 <b>{% trans "Make Donation" %}:</b> {% trans "Go to donate page" %}</li>
+            <li>📄 <b>{% trans "History" %}:</b> {% trans "Check donation history" %}</li>
+            <li>🎯 <b>{% trans "Support Requests" %}:</b> {% trans "Choose specific causes" %}</li>
+        </ul>
+
+        {% elif role == 'admin' %}
+        <div class="section-title">{% trans "For Admins" %}</div>
+        <ul class="help-list">
+            <li>📊 <b>{% trans "Dashboard" %}:</b> {% trans "Manage system" %}</li>
+            <li>🔔 <b>{% trans "Notifications" %}:</b> {% trans "Review updates" %}</li>
+            <li>🧾 <b>{% trans "Reports" %}:</b> {% trans "Generate reports" %}</li>
+        </ul>
+
+        {% else %}
+        <div class="section-title">{% trans "General Help" %}</div>
+        <p>{% trans "Login to see personalized help." %}</p>
+        {% endif %}
+
+    </div>
+
+    <!-- CONTACT FORM -->
+    <div class="form-box">
+        <div class="section-title">{% trans "Contact Support" %}</div>
+
+        <form method="post">
+            {% csrf_token %}
+            <textarea name="message" rows="4" placeholder="{% trans 'Describe your issue...' %}"></textarea>
+
+            <br><br>
+
+            <button type="submit" class="send-btn">
+                {% trans "Send Message" %}
+            </button>
+        </form>
+    </div>
+
 </div>
-
-
 
 {% endblock %}

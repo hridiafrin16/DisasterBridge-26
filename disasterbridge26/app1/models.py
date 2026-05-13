@@ -235,3 +235,12 @@ class LiveUpdate(models.Model):
 
     def __str__(self):
         return f"{self.title} ({self.location})"
+
+
+class SupportMessage(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user.name} - {self.created_at}"

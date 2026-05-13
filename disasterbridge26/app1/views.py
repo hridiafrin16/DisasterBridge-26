@@ -16,6 +16,7 @@ from .forms import AidRequestForm
 from .models import LiveUpdate
 from django.utils import translation
 from django.conf import settings
+from .models import SupportMessage
 
 
 def home(request):
@@ -381,5 +382,17 @@ def update_request_status(request, pk):
 def help_page(request):
     user = request.user
     role = user.role if hasattr(user, "role") else "guest"
+
+    if request.method == "POST":
+        message = request.POST.get("message")
+
+        if message:
+            SupportMessage.objects.create(
+                user=user,
+                message=message
+            )
+
+            messages.success(request, "Message sent successfully!")
+            return redirect("help_page")
 
     return render(request, "app1/user_help.html", {"role": role})

@@ -10,6 +10,7 @@ admin.site.register(Donation)
 admin.site.register(Feedback)
 admin.site.register(Notification)
 admin.site.register(VolunteerAssignment)
+from .models import SupportMessage
 
 
 class UserAdmin(BaseUserAdmin):
@@ -56,3 +57,5 @@ class AidRequestAdmin(admin.ModelAdmin):
     search_fields = ('user__name', 'location', 'category', 'assigned_volunteer__name')
     autocomplete_fields = ['assigned_volunteer']  # 🧭 helps admin search volunteers easily
     ordering = ('-created_at',)
+
+    admin.site.register(SupportMessage)
