@@ -30,7 +30,9 @@ SECRET_KEY = os.environ.get("django-insecure-f!@w3&@ju!&d%p1$=g13uxnvv3c0rg#cid2
 
 DEBUG = os.environ.get("DEBUG", "True") == "True"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [".onrender.com",
+    "localhost",
+    "127.0.0.1",]
 
 
 # Application definition
